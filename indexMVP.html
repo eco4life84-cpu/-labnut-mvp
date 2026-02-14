@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MVP LAB-NUT | Presentación</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+   :root {
+      --primary: #2E4057;
+      --secondary: #048A81;
+      --accent: #F4B942;
+      --light: white;
+      --dark: #1A1D23;
+      --gray: #6B7280;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, var(--light) 0%, white 100%);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 40px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 60px;
+      animation: fadeInDown 0.8s ease;
+    }
+
+    .header h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .header .subtitle {
+      font-size: 1.25rem;
+      color: var(--gray);
+      font-weight: 400;
+    }
+
+    .header .tag {
+      display: inline-block;
+      background: var(--secondary);
+      color: white;
+      padding: 8px 24px;
+      border-radius: 50px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-top: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Navigation */
+    .nav-pills {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 50px;
+      flex-wrap: wrap;
+      animation: fadeIn 1s ease 0.3s both;
+    }
+
+    .nav-pill {
+      padding: 12px 28px;
+      background: white;
+      border: 2px solid transparent;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+      color: var(--gray);
+      font-size: 0.95rem;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--secondary);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(4, 138, 129, 0.15);
+    }
+
+    .nav-pill.active {
+      background: var(--secondary);
+      color: white;
+      border-color: var(--secondary);
+    }
+
+    /* Content Sections */
+    .section {
+      display: none;
+      animation: fadeInUp 0.6s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      margin-bottom: 30px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 3px solid var(--light);
+    }
+
+    .card-number {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--secondary), var(--accent));
+      color: white;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Content Grid */
+    .content-grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .info-row {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 20px;
+      align-items: start;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--light);
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+    }
+
+    .info-label {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .info-value {
+      color: var(--dark);
+      line-height: 1.7;
+      font-size: 1rem;
+    }
+
+    /* Hypothesis Card */
+    .hypothesis-box {
+      background: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%);
+      border-left: 4px solid var(--secondary);
+      padding: 30px;
+      border-radius: 12px;
+      margin: 20px 0;
+    }
+
+    .hypothesis-box h3 {
+      color: var(--secondary);
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hypothesis-box p {
+      line-height: 1.8;
+      color: var(--dark);
+    }
+
+    /* Features List */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .feature-card {
+      background: var(--light);
+      padding: 24px;
+      border-radius: 12px;
+      border-left: 4px solid var(--accent);
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateX(8px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .feature-card h4 {
+      color: var(--primary);
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .feature-card p {
+      color: var(--gray);
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    /* Tech Stack */
+    .tech-stack {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    .tech-item {
+      background: white;
+      border: 2px solid var(--light);
+      padding: 20px;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .tech-item:hover {
+      border-color: var(--secondary);
+      box-shadow: 0 4px 12px rgba(4, 138, 129, 0.1);
+    }
+
+    .tech-category {
+      font-size: 0.75rem;
+      color: var(--secondary);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+
+    .tech-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .tech-version {
+      font-size: 0.875rem;
+      color: var(--gray);
+    }
+
+    /* Cost Summary */
+    .cost-summary {
+      background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+      padding: 40px;
+      border-radius: 12px;
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .cost-amount {
+      font-size: 4rem;
+      font-weight: 800;
+      color: #059669;
+      margin-bottom: 12px;
+    }
+
+    .cost-label {
+      font-size: 1.25rem;
+      color: var(--gray);
+      font-weight: 600;
+    }
+
+    .cost-note {
+      margin-top: 20px;
+      font-size: 0.95rem;
+      color: var(--gray);
+    }
+
+    /* Risk Items */
+    .risk-list {
+      list-style: none;
+      margin-top: 20px;
+    }
+
+    .risk-item {
+      background: #FEF2F2;
+      border-left: 4px solid #EF4444;
+      padding: 20px;
+      margin-bottom: 16px;
+      border-radius: 8px;
+    }
+
+    .risk-item strong {
+      color: #DC2626;
+      display: block;
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    .risk-item p {
+      color: var(--dark);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* Validation */
+    .validation-box {
+      background: #FFF7ED;
+      border: 2px solid var(--accent);
+      border-radius: 12px;
+      padding: 30px;
+      margin-top: 30px;
+    }
+
+    .validation-box h3 {
+      color: var(--primary);
+      margin-bottom: 20px;
+      font-size: 1.3rem;
+    }
+
+    .task-list {
+      list-style: none;
+    }
+
+    .task-item {
+      padding: 16px;
+      background: white;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      border-left: 4px solid var(--accent);
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    /* Success Criteria */
+    .criteria-box {
+      background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%);
+      padding: 30px;
+      border-radius: 12px;
+      margin-top: 20px;
+    }
+
+    .criteria-box h4 {
+      color: #16A34A;
+      margin-bottom: 16px;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .criteria-box p {
+      color: var(--dark);
+      line-height: 1.7;
+      font-size: 1.05rem;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .container {
+        padding: 40px 20px;
+      }
+
+      .header h1 {
+        font-size: 2.5rem;
+      }
+
+      .info-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cost-amount {
+        font-size: 3rem;
+      }
+
+      .card {
+        padding: 24px;
+      }
+
+      .card-title {
+        font-size: 1.4rem;
+      }
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 40px 0;
+      color: var(--gray);
+      font-size: 0.875rem;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1>LAB-NUT MVP</h1>
+      <p class="subtitle">Matriz de Validación de Producto Mínimo Viable</p>
+      <span class="tag">Método Lean Startup</span>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-pills">
+      <button class="nav-pill active" onclick="showSection(0)">Identificación</button>
+      <button class="nav-pill" onclick="showSection(1)">Hipótesis</button>
+      <button class="nav-pill" onclick="showSection(2)">Funcionalidad</button>
+      <button class="nav-pill" onclick="showSection(3)">Stack Técnico</button>
+      <button class="nav-pill" onclick="showSection(4)">Validación UX</button>
+      <button class="nav-pill" onclick="showSection(5)">Validación Técnica</button>
+      <button class="nav-pill" onclick="showSection(6)">Validación Bibliográfica</button>
+      <button class="nav-pill" onclick="showSection(7)">Fundamento Metodológico</button>
+    </div>
+
+    <!-- Section 1: Identificación -->
+    <div class="section active" id="section-0">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-number">01</div>
+          <h2 class="card-title">Identificación del MVP</h2>
+        </div>
+        <div class="content-grid">
+          <div class="info-row">
+            <div class="info-label">Nombre</div>
+            <div class="info-value">
+              <strong>LAB-NUT (LABEL and NUTRITION) Dashboard v1.0</strong>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">Categoría</div>
+            <div class="info-value">
+              Herramienta web interactiva de visualización científica para análisis comparativo de políticas de etiquetado nutricional frontal en América Latina
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">Público Objetivo</div>
+            <div class="info-value">
+              <p><strong>Primario:</strong> Evaluadores de tesis (jurados) y estudiantes de maestría en Universidad CES</p>
+              <p style="margin-top: 12px;"><strong>Secundario:</strong> Investigadores en salud pública y políticas alimentarias en América Latina</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: Hipótesis -->
+    <div class="section" id="section-1">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-number">02</div>
+          <h2 class="card-title">Hipótesis del MVP</h2>
+        </div>
+
+        <!-- Problema -->
+        <div style="margin-bottom: 30px;">
+          <h3 style="color: var(--primary); margin-bottom: 16px; font-size: 1.2rem;">Problema a Resolver</h3>
+          <p style="line-height: 1.8; color: var(--dark);">
+            Los evaluadores de tesis y estudiantes de maestría necesitan comparar políticas de etiquetado nutricional frontal entre países latinoamericanos para fundamentar análisis y recomendaciones, pero las tablas estáticas en documentos dificultan la identificación rápida de patrones, diferencias temporales y comparaciones simultáneas entre múltiples países.
+          </p>
+        </div>
+
+        <!-- Hipótesis Crítica -->
+        <div class="hypothesis-box">
+          <h3>Hipótesis Crítica (Leap of Faith)</h3>
+          <p style="font-size: 1.15rem; margin-bottom: 20px; font-weight: 700; color: var(--primary);">
+            ¿Pueden los usuarios usar LAB-NUT de forma autónoma, sin tutorial ni ayuda, para encontrar información comparativa sobre políticas de etiquetado nutricional?
+          </p>
+          <p style="margin-bottom: 12px; font-weight: 600; color: var(--secondary);">Sub-hipótesis a validar:</p>
+          <ul style="margin-top: 12px; margin-left: 20px; line-height: 2;">
+            <li><strong>H1:</strong> ¿Entienden qué información muestra el dashboard al abrirlo?</li>
+            <li><strong>H2:</strong> ¿Pueden usar los filtros básicos (país, año) sin instrucciones?</li>
+            <li><strong>H3:</strong> ¿Comprenden las visualizaciones presentadas?</li>
+            <li><strong>H4:</strong> ¿Encuentran respuestas a preguntas simples en menos de 5 clics?</li>
+          </ul>
+        </div>
+
+        <!-- Validación -->
+        <div class="validation-box">
+          <h3>Método de Validación</h3>
+          <div style="margin-bottom: 20px;">
+            <p><strong>Muestra:</strong> 5 usuarios piloto (compañeros de maestría o profesores CES)</p>
+            <p><strong>Método:</strong> Observación directa + 3 tareas específicas sin ayuda</p>
+          </div>
+          
+          <h4 style="color: var(--primary); margin-bottom: 12px; margin-top: 20px;">Tareas de Validación:</h4>
+          <ul class="task-list">
+            <li class="task-item">Tarea 1: ¿Qué países usan octágonos negros?</li>
+            <li class="task-item">Tarea 2: ¿En qué año implementó Chile su política?</li>
+            <li class="task-item">Tarea 3: Compara los sistemas de Chile vs Ecuador</li>
+          </ul>
+
+          <div class="criteria-box" style="margin-top: 20px;">
+            <h4>Criterio de Éxito</h4>
+            <p>≥4 de 5 usuarios (80%) completan las 3 tareas sin pedir ayuda</p>
+          </div>
+        </div>
+
+        <!-- Riesgos -->
+        <div style="margin-top: 40px;">
+          <h3 style="color: var(--primary); margin-bottom: 20px; font-size: 1.2rem;">Riesgos Principales</h3>
+          <ul class="risk-list">
+            <li class="risk-item">
+              <strong>USABILIDAD</strong>
+              <p>Usuarios NO entienden filtros/visualizaciones (necesitan explicación durante defensa)</p>
+            </li>
+            <li class="risk-item">
+              <strong>COMPRENSIÓN</strong>
+              <p>Visualizaciones confusas - no responden preguntas básicas sin ayuda</p>
+            </li>
+            <li class="risk-item">
+              <strong>TÉCNICO</strong>
+              <p>Errores durante defensa (filtros no responden, gráficos no cargan)</p>
+            </li>
+            <li class="risk-item">
+              <strong>RELEVANCIA</strong>
+              <p>Evaluadores dicen "no aporta más que las tablas del documento"</p>
+            </li>
+            <li class="risk-item">
+              <strong>ACCESO</strong>
+              <p>Problemas de conectividad (internet lento, Google Sheets bloqueado)</p>
+            </li>
+          </ul>
+        </div>
+
+        <!-- MVP de Recursos Bibliográficos -->
+        <div style="margin-top: 50px; background: #F0FDF4; padding: 30px; border-radius: 12px; border-left: 4px solid var(--secondary);">
+          <h3 style="color: var(--secondary); margin-bottom: 20px; font-size: 1.3rem;">
+             MVP de Recursos Bibliográficos
+          </h3>
+          <p style="color: var(--dark); line-height: 1.8; margin-bottom: 24px;">
+            Criterios mínimos de búsqueda sistemática para garantizar representatividad de los países muestreados según metodología PRISMA 2020:
+          </p>
+
+          <div class="features-grid" style="margin-top: 20px;">
+            <div class="feature-card" style="background: white;">
+              <h4 style="color: var(--secondary);">Criterio Mínimo por País</h4>
+              <p><strong>Requisito:</strong> Mínimo 1 artículo/documento por cada país muestreado</p>
+              <p style="margin-top: 8px; color: var(--gray);">Garantiza representatividad de políticas nacionales en la muestra</p>
+            </div>
+
+            <div class="feature-card" style="background: white;">
+              <h4 style="color: var(--secondary);">Filtros por País en Portales</h4>
+              <p><strong>Requisito:</strong> Aplicar filtros geográficos en bases de datos durante búsqueda</p>
+              <p style="margin-top: 8px; color: var(--gray);">Búsqueda sistemática en PubMed, Scopus, SciELO con filtros de país/región</p>
+            </div>
+
+            <div class="feature-card" style="background: white;">
+              <h4 style="color: var(--secondary);">Estrategia de Búsqueda</h4>
+              <p><strong>Requisito:</strong> Términos MeSH + filtros geográficos por país</p>
+              <p style="margin-top: 8px; color: var(--gray);">Ejemplo: "front-of-package labeling" AND "Chile" AND "nutrition policy"</p>
+            </div>
+
+            <div class="feature-card" style="background: white;">
+              <h4 style="color: var(--secondary);">Documentación PRISMA</h4>
+              <p><strong>Requisito:</strong> Registro de artículos identificados, excluidos e incluidos por país</p>
+              <p style="margin-top: 8px; color: var(--gray);">Transparencia metodológica: diagrama de flujo PRISMA con desglose por nación</p>
+            </div>
+          </div>
+
+          <div style="background: white; padding: 20px; border-radius: 8px; margin-top: 24px; border: 2px dashed var(--secondary);">
+            <p style="color: var(--dark); font-weight: 600; margin-bottom: 8px;">
+               Validación del MVP Bibliográfico:
+            </p>
+            <p style="color: var(--gray); line-height: 1.7;">
+              Se habrá alcanzado el MVP cuando se identifique <strong>al menos 1 fuente primaria (artículo, documento oficial, o normativa) por cada uno de los 10 países latinoamericanos</strong> incluidos en el análisis, utilizando filtros geográficos en portales académicos y gubernamentales.
+            </p>
+          </div>
+
+          <div style="background: #FEF3C7; padding: 20px; border-radius: 8px; margin-top: 16px; border-left: 4px solid var(--accent);">
+            <p style="color: var(--dark); font-weight: 600; margin-bottom: 12px;">
+               Protocolo de Búsqueda Alternativa:
+            </p>
+            <ol style="margin-left: 20px; line-height: 1.9; color: var(--dark);">
+              <li><strong>Paso 1:</strong> Búsqueda sistemática en bases de datos académicas con ecuaciones de búsqueda establecidas</li>
+              <li><strong>Paso 2:</strong> Si no se encuentran resultados → búsqueda en <strong>literatura gris</strong> (informes gubernamentales, documentos de organismos internacionales, páginas web oficiales de ministerios de salud)</li>
+              <li><strong>Paso 3:</strong> Si aún no se encuentra información asociada → <strong>se dejará en manifiesto de forma explícita</strong> en el documento, indicando la ausencia de fuentes disponibles para ese país específico</li>
+            </ol>
+            <p style="margin-top: 16px; color: var(--gray); font-style: italic; font-size: 0.95rem;">
+              Este protocolo garantiza transparencia metodológica y documenta vacíos de información en la literatura sobre políticas de etiquetado nutricional en América Latina.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3: Funcionalidad Mínima -->
+    <div class="section" id="section-2">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-number">03</div>
+          <h2 class="card-title">Funcionalidad Mínima</h2>
+        </div>
+
+        <p style="color: var(--gray); margin-bottom: 30px; font-size: 1.05rem;">
+          Características CRÍTICAS que el MVP debe tener para validar la hipótesis principal
+        </p>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <h4>Filtro por País Funcional</h4>
+            <p><strong>Requisito:</strong> Seleccionar ≥1 país, actualiza en <2 seg</p>
+            <p style="margin-top: 8px;">Sin filtrado no hay comparación regional (valor principal del dashboard)</p>
+          </div>
+
+          <div class="feature-card">
+            <h4>Visualización Comparativa</h4>
+            <p><strong>Requisito:</strong> ≥1 gráfico claro mostrando año, tipo sistema, efectividad</p>
+            <p style="margin-top: 8px;">Debe permitir identificar patrones visualmente vs tablas</p>
+          </div>
+
+          <div class="feature-card">
+            <h4>Tiempo de Carga</h4>
+            <p><strong>Requisito:</strong> <5 segundos (conexión 4G Colombia)</p>
+            <p style="margin-top: 8px;">Conexiones lentas son comunes en el contexto colombiano</p>
+          </div>
+
+          <div class="feature-card">
+            <h4>Responsive Design</h4>
+            <p><strong>Requisito:</strong> Desktop + Tablet + Móvil (≥360px) sin scroll horizontal</p>
+            <p style="margin-top: 8px;">Accesible desde diferentes dispositivos de evaluadores</p>
+          </div>
+
+          <div class="feature-card">
+            <h4>Acceso a Datos Fuente</h4>
+            <p><strong>Requisito:</strong> Botón visible para ver/descargar Google Sheet completo</p>
+            <p style="margin-top: 8px;">Transparencia académica, verificación de datos originales</p>
+          </div>
+
+          <div class="feature-card">
+            <h4>Navegación Intuitiva</h4>
+            <p><strong>Requisito:</strong> Volver a vista principal en ≤3 clics, sin tutorial</p>
+            <p style="margin-top: 8px;">Si requiere 10 min de explicación, falla la premisa</p>
+          </div>
+
+          <div class="feature-card">
+            <h4>Sin Instalación</h4>
+            <p><strong>Requisito:</strong> Funciona en navegador, sin software adicional, sin login</p>
+            <p style="margin-top: 8px;">Barrera de entrada cero para evaluadores</p>
+          </div>
+        </div>
+
+        <div style="background: #EFF6FF; padding: 30px; border-radius: 12px; margin-top: 40px; border-left: 4px solid #3B82F6;">
+          <h3 style="color: #1E40AF; margin-bottom: 16px; font-size: 1.1rem;">Principio Lean Aplicado</h3>
+          <p style="color: var(--dark); line-height: 1.7;">
+            Solo se incluyen atributos CRÍTICOS para validar la hipótesis. Sin características "nice to have" o perfecciones estéticas innecesarias para el MVP.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 4: Stack Tecnológico -->
+    <div class="section" id="section-3">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-number">04</div>
+          <h2 class="card-title">Stack Tecnológico</h2>
+        </div>
+
+        <p style="color: var(--gray); margin-bottom: 30px; font-size: 1.05rem;">
+          Componentes técnicos necesarios para construir el MVP
+        </p>
+
+        <div class="tech-stack">
+          <div class="tech-item">
+            <div class="tech-category">Frontend - Estructura</div>
+            <div class="tech-name">HTML5</div>
+            <div class="tech-version">Latest (2023)</div>
+          </div>
+
+          <div class="tech-item">
+            <div class="tech-category">Frontend - Estilo</div>
+            <div class="tech-name">CSS3 + Bootstrap</div>
+            <div class="tech-version">v5.3</div>
+          </div>
+
+          <div class="tech-item">
+            <div class="tech-category">Frontend - Lógica</div>
+            <div class="tech-name">JavaScript ES6+</div>
+            <div class="tech-version">Vanilla JS</div>
+          </div>
+
+          <div class="tech-item">
+            <div class="tech-category">Visualización</div>
+            <div class="tech-name">Plotly.js</div>
+            <div class="tech-version">v2.27+ CDN</div>
+          </div>
+
+          <div class="tech-item">
+            <div class="tech-category">Backend - Datos</div>
+            <div class="tech-name">Google Sheets API</div>
+            <div class="tech-version">v4 REST</div>
+          </div>
+
+          <div class="tech-item">
+            <div class="tech-category">Hosting</div>
+            <div class="tech-name">GitHub Pages</div>
+            <div class="tech-version">Free tier</div>
+          </div>
+
+          <div class="tech-item">
+            <div class="tech-category">Versionamiento</div>
+            <div class="tech-name">Git + GitHub</div>
+            <div class="tech-version">Public repository</div>
+          </div>
+
+          <div class="tech-item">
+            <div class="tech-category">Analytics (Opcional)</div>
+            <div class="tech-name">Google Analytics 4</div>
+            <div class="tech-version">Free, anónimo</div>
+          </div>
+        </div>
+
+        <!-- Costo -->
+        <div class="cost-summary">
+          <div class="cost-amount">$0</div>
+          <div class="cost-label">Costo Total del MVP</div>
+          <div class="cost-note">
+            <p><strong>GitHub Pages:</strong> Hosting gratuito ilimitado</p>
+            <p><strong>Google Sheets:</strong> Base de datos sin costo</p>
+            <p><strong>Plotly.js:</strong> Open source, CDN gratuito</p>
+            <p style="margin-top: 16px; font-weight: 600; color: var(--primary);">
+              Inversión: Solo tiempo del estudiante (4-6 semanas)
+            </p>
+          </div>
+        </div>
+
+        <!-- Timeline -->
+        <div style="background: white; border: 2px solid var(--light); padding: 30px; border-radius: 12px; margin-top: 30px;">
+          <h3 style="color: var(--primary); margin-bottom: 24px; font-size: 1.2rem;">Timeline Sugerido</h3>
+          <div style="display: grid; gap: 16px;">
+            <div style="display: flex; gap: 16px; align-items: start;">
+              <div style="min-width: 100px; font-weight: 700; color: var(--secondary);">Semana 1-2</div>
+              <div style="color: var(--dark);">Implementar funcionalidades 1-4 (filtros + visualización básica)</div>
+            </div>
+            <div style="display: flex; gap: 16px; align-items: start;">
+              <div style="min-width: 100px; font-weight: 700; color: var(--secondary);">Semana 3</div>
+              <div style="color: var(--dark);">Validación con 5 usuarios piloto</div>
+            </div>
+            <div style="display: flex; gap: 16px; align-items: start;">
+              <div style="min-width: 100px; font-weight: 700; color: var(--secondary);">Semana 4</div>
+              <div style="color: var(--dark);">Ajustes basados en feedback de usuarios</div>
+            </div>
+            <div style="display: flex; gap: 16px; align-items: start;">
+              <div style="min-width: 100px; font-weight: 700; color: var(--secondary);">Semana 5-6</div>
+              <div style="color: var(--dark);">Completar funcionalidades 5-7 + documentación final</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 5: Validación UX -->
+    <div class="section" id="section-4">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-number">05</div>
+          <h2 class="card-title">Validación de Experiencia de Usuario (UX)</h2>
+        </div>
+
+        <p style="color: var(--gray); margin-bottom: 30px; font-size: 1.05rem;">
+          3 pruebas simples basadas en <strong>Lean Startup</strong> que DEBES hacer antes de la defensa
+        </p>
+
+        <!-- Prueba 1: Task Success Rate -->
+        <div style="background: #E0F2FE; padding: 30px; border-radius: 12px; margin-bottom: 30px; border-left: 4px solid var(--secondary);">
+          <h3 style="color: var(--secondary); margin-bottom: 20px; font-size: 1.2rem;">
+             Prueba 1: Task Success Rate
+          </h3>
+          
+          <div style="margin-bottom: 20px;">
+            <h4 style="color: var(--dark); margin-bottom: 10px; font-weight: 700;">¿Qué es?</h4>
+            <p style="color: var(--dark); line-height: 1.7;">
+              Medir si los usuarios completan tareas sin ayuda
+            </p>
+          </div>
+
+          <div style="margin-bottom: 20px;">
+            <h4 style="color: var(--dark); margin-bottom: 10px; font-weight: 700;">Cómo hacerlo</h4>
+            <ol style="margin-left: 24px; line-height: 2; color: var(--dark);">
+              <li>Invita a 5 compañeros de maestría</li>
+              <li>Dales el link del dashboard</li>
+              <li>Pídeles hacer las 3 tareas (sin ayudarles)</li>
+              <li>Anota quién completa cada tarea (check o X)</li>
+            </ol>
+          </div>
+
+          <div style="background: white; padding: 20px; border-radius: 8px; border: 2px solid var(--secondary);">
+            <h4 style="color: var(--secondary); margin-bottom: 10px; font-weight: 700;"> Criterio de Éxito</h4>
+            <p style="color: var(--dark); font-weight: 600;">
+              Mínimo 4 de 5 usuarios (80%) completan las 3 tareas sin preguntar
+            </p>
+            <p style="color: var(--gray); margin-top: 8px; font-size: 0.9rem;">
+              Tiempo estimado: 1 hora total (10 min por persona)
+            </p>
+          </div>
+        </div>
+
+        <!-- Prueba 2: 5-Second Test -->
+        <div style="background: #FEF3C7; padding: 30px; border-radius: 12px; margin-bottom: 30px; border-left: 4px solid var(--accent);">
+          <h3 style="color: #92400E; margin-bottom: 20px; font-size: 1.2rem;">
+             Prueba 2: 5-Second Test
+          </h3>
+          
+          <div style="margin-bottom: 20px;">
+            <h4 style="color: var(--dark); margin-bottom: 10px; font-weight: 700;">¿Qué es?</h4>
+            <p style="color: var(--dark); line-height: 1.7;">
+              Ver si entienden para qué sirve el dashboard en 5 segundos
+            </p>
+          </div>
+
+          <div style="margin-bottom: 20px;">
+            <h4 style="color: var(--dark); margin-bottom: 10px; font-weight: 700;">Cómo hacerlo</h4>
+            <ol style="margin-left: 24px; line-height: 2; color: var(--dark);">
+              <li>Muéstrales la página principal por 5 segundos</li>
+              <li>Cierra la pantalla</li>
+              <li>Pregunta: "¿Qué hace esta herramienta?"</li>
+              <li>Anota si aciertan o no</li>
+            </ol>
+          </div>
+
+          <div style="background: white; padding: 20px; border-radius: 8px; border: 2px solid var(--accent);">
+            <h4 style="color: #92400E; margin-bottom: 10px; font-weight: 700;"> Criterio de Éxito</h4>
+            <p style="color: var(--dark); font-weight: 600;">
+              Mínimo 4 de 5 (80%) dicen algo como "compara políticas de etiquetado"
+            </p>
+            <p style="color: var(--gray); margin-top: 8px; font-size: 0.9rem;">
+              Tiempo estimado: 30 minutos (5 min por persona)
+            </p>
+          </div>
+        </div>
+
+        <!-- Prueba 3: Time on Task -->
+        <div style="background: #E0F2FE; padding: 30px; border-radius: 12px; border-left: 4px solid var(--secondary);">
+          <h3 style="color: var(--secondary); margin-bottom: 20px; font-size: 1.2rem;">
+             Prueba 3: Time on Task
+          </h3>
+          
+          <div style="margin-bottom: 20px;">
+            <h4 style="color: var(--dark); margin-bottom: 10px; font-weight: 700;">¿Qué es?</h4>
+            <p style="color: var(--dark); line-height: 1.7;">
+              Medir cuánto tardan en completar cada tarea
+            </p>
+          </div>
+
+          <div style="margin-bottom: 20px;">
+            <h4 style="color: var(--dark); margin-bottom: 10px; font-weight: 700;">Cómo hacerlo</h4>
+            <ol style="margin-left: 24px; line-height: 2; color: var(--dark);">
+              <li>Usa el cronómetro de tu celular</li>
+              <li>Inicia cuando dan click en el link</li>
+              <li>Para cuando encuentran la respuesta</li>
+              <li>Anota los tiempos de cada persona</li>
+            </ol>
+          </div>
+
+          <div style="background: white; padding: 20px; border-radius: 8px; border: 2px solid var(--secondary);">
+            <h4 style="color: var(--secondary); margin-bottom: 10px; font-weight: 700;"> Criterio de Éxito</h4>
+            <p style="color: var(--dark); font-weight: 600;">
+              Promedio menor a 2 minutos por tarea
+            </p>
+            <p style="color: var(--gray); margin-top: 8px; font-size: 0.9rem;">
+              Tiempo estimado: Incluido en Prueba 1
+            </p>
+          </div>
+        </div>
+
+        <!-- Total Time -->
+        <div style="background: white; padding: 24px; border-radius: 12px; text-align: center; margin-top: 30px;">
+          <p style="color: var(--gray); font-weight: 600; margin-bottom: 8px;">
+             TIEMPO TOTAL VALIDACIÓN UX
+          </p>
+          <p style="color: var(--secondary); font-size: 1.5rem; font-weight: 800;">
+            1.5 horas
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 6: Validación Técnica -->
+    <div class="section" id="section-5">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-number">06</div>
+          <h2 class="card-title">Validación Técnica (Performance)</h2>
+        </div>
+
+        <p style="color: var(--gray); margin-bottom: 30px; font-size: 1.05rem;">
+          3 chequeos de <strong>performance técnico</strong> que DEBES hacer
+        </p>
+
+        <!-- Chequeo 1: Google Lighthouse -->
+        <div style="background: #E0F2FE; padding: 30px; border-radius: 12px; margin-bottom: 30px; border-left: 4px solid var(--secondary);">
+          <h3 style="color: var(--secondary); margin-bottom: 20px; font-size: 1.2rem;">
+             Chequeo 1: Google Lighthouse
+          </h3>
+          
+          <div style="margin-bottom: 20px;">
+            <h4 style="color: var(--dark); margin-bottom: 10px; font-weight: 700;">¿Qué es?</h4>
+            <p style="color: var(--dark); line-height: 1.7;">
+              Herramienta de Google para medir qué tan rápido carga tu página
+            </p>
+          </div>
+
+          <div style="margin-bottom: 20px;">
+            <h4 style="color: var(--dark); margin-bottom: 10px; font-weight: 700;">Cómo hacerlo</h4>
+            <ol style="margin-left: 24px; line-height: 2; color: var(--dark);">
+              <li>Abre tu dashboard en Chrome</li>
+              <li>Click derecho > Inspect > pestaña 'Lighthouse'</li>
+              <li>Click en 'Generate report'</li>
+              <li>Mira el score de 'Performance'</li>
+            </ol>
+          </div>
+
+          <div style="background: white; padding: 20px; border-radius: 8px; border: 2px solid var(--secondary);">
+            <h4 style="color: var(--secondary); margin-bottom: 10px; font-weight: 700;"> Criterio de Éxito</h4>
+            <p style="color: var(--dark); font-weight: 600;">
+              Score de Performance mayor a 70/100 (anaranjado o verde)
+            </p>
+            <p style="color: var(--gray); margin-top: 8px; font-size: 0.9rem;">
+              Tiempo estimado: 5 minutos
+            </p>
+          </div>
+        </div>
+
+        <!-- Chequeo 2: Responsive Design -->
+        <div style="background: #FEF3C7; padding: 30px; border-radius: 12px; margin-bottom: 30px; border-left: 4px solid var(--accent);">
+          <h3 style="color: #92400E; margin-bottom: 20px; font-size: 1.2rem;">
+             Chequeo 2: Responsive Design
+          </h3>
+          
+          <div style="margin-bottom: 20px;">
+            <h4 style="color: var(--dark); margin-bottom: 10px; font-weight: 700;">¿Qué es?</h4>
+            <p style="color: var(--dark); line-height: 1.7;">
+              Verificar que se vea bien en celular y tablet
+            </p>
+          </div>
+
+          <div style="margin-bottom: 20px;">
+            <h4 style="color: var(--dark); margin-bottom: 10px; font-weight: 700;">Cómo hacerlo</h4>
+            <ol style="margin-left: 24px; line-height: 2; color: var(--dark);">
+              <li>Abre tu dashboard en Chrome</li>
+              <li>Presiona F12 > Click en el ícono de celular </li>
+              <li>Prueba en 'iPhone 12' y 'iPad'</li>
+              <li>Verifica que todo se vea bien (sin scroll horizontal)</li>
+            </ol>
+          </div>
+
+          <div style="background: white; padding: 20px; border-radius: 8px; border: 2px solid var(--accent);">
+            <h4 style="color: #92400E; margin-bottom: 10px; font-weight: 700;"> Criterio de Éxito</h4>
+            <p style="color: var(--dark); font-weight: 600;">
+              Se ve completo sin hacer scroll horizontal en móvil y tablet
+            </p>
+            <p style="color: var(--gray); margin-top: 8px; font-size: 0.9rem;">
+              Tiempo estimado: 10 minutos
+            </p>
+          </div>
+        </div>
+
+        <!-- Chequeo 3: Errores en Consola -->
+        <div style="background: #E0F2FE; padding: 30px; border-radius: 12px; border-left: 4px solid var(--secondary);">
+          <h3 style="color: var(--secondary); margin-bottom: 20px; font-size: 1.2rem;">
+             Chequeo 3: Errores en Consola
+          </h3>
+          
+          <div style="margin-bottom: 20px;">
+            <h4 style="color: var(--dark); margin-bottom: 10px; font-weight: 700;">¿Qué es?</h4>
+            <p style="color: var(--dark); line-height: 1.7;">
+              Ver si hay errores de código que puedan romper el dashboard
+            </p>
+          </div>
+
+          <div style="margin-bottom: 20px;">
+            <h4 style="color: var(--dark); margin-bottom: 10px; font-weight: 700;">Cómo hacerlo</h4>
+            <ol style="margin-left: 24px; line-height: 2; color: var(--dark);">
+              <li>Abre tu dashboard en Chrome</li>
+              <li>Presiona F12 > pestaña 'Console'</li>
+              <li>Busca mensajes en ROJO (errores)</li>
+              <li>Anota cuántos hay</li>
+            </ol>
+          </div>
+
+          <div style="background: white; padding: 20px; border-radius: 8px; border: 2px solid var(--secondary);">
+            <h4 style="color: var(--secondary); margin-bottom: 10px; font-weight: 700;"> Criterio de Éxito</h4>
+            <p style="color: var(--dark); font-weight: 600;">
+              Máximo 2 errores rojos (amarillos están ok)
+            </p>
+            <p style="color: var(--gray); margin-top: 8px; font-size: 0.9rem;">
+              Tiempo estimado: 5 minutos
+            </p>
+          </div>
+        </div>
+
+        <!-- Total Time -->
+        <div style="background: white; padding: 24px; border-radius: 12px; text-align: center; margin-top: 30px;">
+          <p style="color: var(--gray); font-weight: 600; margin-bottom: 8px;">
+             TIEMPO TOTAL VALIDACIÓN TÉCNICA
+          </p>
+          <p style="color: var(--secondary); font-size: 1.5rem; font-weight: 800;">
+            20 minutos
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 7: Validación Bibliográfica -->
+    <div class="section" id="section-6">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-number">07</div>
+          <h2 class="card-title">Validación Bibliográfica (MVP de Recursos)</h2>
+        </div>
+
+        <p style="color: var(--gray); margin-bottom: 30px; font-size: 1.05rem;">
+          Criterios mínimos para <strong>búsqueda sistemática</strong> con PRISMA 2020
+        </p>
+
+        <!-- Criterio MVP -->
+        <div style="background: #E0F2FE; padding: 30px; border-radius: 12px; margin-bottom: 30px; border-left: 4px solid var(--secondary);">
+          <h3 style="color: var(--secondary); margin-bottom: 20px; font-size: 1.2rem;">
+             Criterio MVP Bibliográfico
+          </h3>
+          
+          <div style="background: white; padding: 20px; border-radius: 8px; border: 2px solid var(--secondary);">
+            <h4 style="color: var(--secondary); margin-bottom: 10px; font-weight: 700;"> Criterio Mínimo</h4>
+            <p style="color: var(--dark); font-weight: 600; font-size: 1.1rem;">
+              Mínimo 1 artículo, documento oficial o normativa POR CADA PAÍS
+            </p>
+            <p style="color: var(--gray); margin-top: 8px;">
+              (10 países = 10 fuentes mínimo)
+            </p>
+          </div>
+        </div>
+
+        <!-- Protocolo 3 Pasos -->
+        <div style="margin-bottom: 30px;">
+          <h3 style="color: var(--primary); margin-bottom: 24px; font-size: 1.3rem; font-weight: 800;">
+             Protocolo de Búsqueda (3 Pasos)
+          </h3>
+
+          <!-- PASO 1 -->
+          <div style="background: #E0F2FE; padding: 24px; border-radius: 12px; margin-bottom: 16px; border-left: 4px solid var(--secondary);">
+            <h4 style="color: var(--secondary); margin-bottom: 16px; font-size: 1.1rem; font-weight: 700;">
+              PASO 1: Búsqueda en Bases de Datos Académicas
+            </h4>
+            <ul style="margin-left: 24px; line-height: 2; color: var(--dark);">
+              <li><strong>Portales:</strong> PubMed, Scopus, SciELO, Google Scholar</li>
+              <li><strong>Ecuación:</strong> "front-of-package labeling" AND "nombre_país" AND "nutrition policy"</li>
+              <li><strong>Filtro:</strong> USAR filtro de país en el portal (ej: PubMed > Country filter)</li>
+              <li><strong>Años:</strong> 2014-2024</li>
+            </ul>
+          </div>
+
+          <!-- PASO 2 -->
+          <div style="background: #FEF3C7; padding: 24px; border-radius: 12px; margin-bottom: 16px; border-left: 4px solid var(--accent);">
+            <h4 style="color: #92400E; margin-bottom: 16px; font-size: 1.1rem; font-weight: 700;">
+              PASO 2: Si NO encuentras → Literatura Gris
+            </h4>
+            <p style="color: var(--dark); margin-bottom: 12px; font-weight: 600;">Buscar en:</p>
+            <ul style="margin-left: 24px; line-height: 2; color: var(--dark);">
+              <li>Páginas de Ministerios de Salud</li>
+              <li>Documentos de OPS/OMS para ese país</li>
+              <li>Repositorios de normativas nacionales</li>
+              <li>Informes de organismos gubernamentales</li>
+            </ul>
+          </div>
+
+          <!-- PASO 3 -->
+          <div style="background: #FEE2E2; padding: 24px; border-radius: 12px; border-left: 4px solid #EF4444;">
+            <h4 style="color: #991B1B; margin-bottom: 16px; font-size: 1.1rem; font-weight: 700;">
+              PASO 3: Si AÚN NO encuentras → Declaración Explícita
+            </h4>
+            <p style="color: var(--dark); margin-bottom: 12px; font-weight: 600;">
+              Dejar constancia en el documento:
+            </p>
+            <p style="color: var(--dark); font-style: italic; line-height: 1.7; background: white; padding: 16px; border-radius: 8px;">
+              "No se identificaron fuentes primarias para [PAÍS] tras búsqueda sistemática en bases académicas (PubMed, Scopus, SciELO) ni en literatura gris (Ministerios de Salud, OPS) durante el período 2014-2024."
+            </p>
+          </div>
+        </div>
+
+        <!-- Documentación PRISMA -->
+        <div style="background: white; padding: 30px; border-radius: 12px; margin-bottom: 30px;">
+          <h3 style="color: var(--primary); margin-bottom: 20px; font-size: 1.2rem; font-weight: 800;">
+             Documentación PRISMA
+          </h3>
+          <p style="color: var(--dark); margin-bottom: 16px; font-weight: 600;">Qué registrar:</p>
+          <ol style="margin-left: 24px; line-height: 2; color: var(--dark);">
+            <li>Artículos IDENTIFICADOS por país (por portal)</li>
+            <li>Artículos EXCLUIDOS por país (con razón)</li>
+            <li>Artículos INCLUIDOS por país (fuente final)</li>
+            <li>Diagrama de flujo PRISMA con desglose por nación</li>
+          </ol>
+        </div>
+
+        <!-- Ejemplo -->
+        <div style="background: #E0F2FE; padding: 30px; border-radius: 12px; border-left: 4px solid var(--secondary);">
+          <h3 style="color: var(--secondary); margin-bottom: 20px; font-size: 1.2rem; font-weight: 800;">
+             Ejemplo Práctico: CHILE
+          </h3>
+          <ol style="margin-left: 24px; line-height: 2; color: var(--dark);">
+            <li>Buscar en PubMed: "Chile" + "nutrition labeling" → 15 resultados</li>
+            <li>Filtrar por año 2014-2024 → 8 resultados</li>
+            <li>Leer abstract, incluir 3 artículos relevantes</li>
+            <li>Si no hubiera resultados → buscar en MINSAL Chile</li>
+            <li>Registrar en tabla: Chile | PubMed | 3 incluidos</li>
+          </ol>
+        </div>
+
+        <!-- Total Time -->
+        <div style="background: white; padding: 24px; border-radius: 12px; text-align: center; margin-top: 30px;">
+          <p style="color: var(--gray); font-weight: 600; margin-bottom: 8px;">
+             TIEMPO TOTAL VALIDACIÓN BIBLIOGRÁFICA
+          </p>
+          <p style="color: var(--secondary); font-size: 1.5rem; font-weight: 800;">
+            5-10 horas
+          </p>
+          <p style="color: var(--gray); margin-top: 8px; font-size: 0.9rem;">
+            (30-60 min por país × 10 países)
+          </p>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Section 8: Fundamento Metodológico -->
+    <div class="section" id="section-7">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-number">08</div>
+          <h2 class="card-title">Fundamento Metodológico</h2>
+        </div>
+
+        <p style="color: var(--gray); margin-bottom: 30px; font-size: 1.05rem;">
+          ¿Por qué estos métodos específicos? Justificación según <strong>The Lean Startup</strong> de Eric Ries
+        </p>
+
+        <!-- Intro: Alineación con Lean -->
+        <div style="background: #E0F2FE; padding: 30px; border-radius: 12px; margin-bottom: 30px; border-left: 4px solid var(--secondary);">
+          <h3 style="color: var(--secondary); margin-bottom: 20px; font-size: 1.2rem; font-weight: 800;">
+             Ciclo Crear-Medir-Aprender
+          </h3>
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 20px;">
+            <div style="background: white; padding: 20px; border-radius: 8px;">
+              <h4 style="color: var(--secondary); font-weight: 700; margin-bottom: 10px;">CREAR</h4>
+              <p style="color: var(--dark); font-size: 0.95rem;">Dashboard LAB-NUT con funcionalidades mínimas</p>
+            </div>
+            <div style="background: white; padding: 20px; border-radius: 8px;">
+              <h4 style="color: var(--accent); font-weight: 700; margin-bottom: 10px;">MEDIR</h4>
+              <p style="color: var(--dark); font-size: 0.95rem;">Validación UX + Técnica + Bibliográfica</p>
+            </div>
+            <div style="background: white; padding: 20px; border-radius: 8px;">
+              <h4 style="color: #10B981; font-weight: 700; margin-bottom: 10px;">APRENDER</h4>
+              <p style="color: var(--dark); font-size: 0.95rem;">Perseverar o Pivotar según métricas</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Métodos UX -->
+        <h3 style="color: var(--primary); margin: 40px 0 24px; font-size: 1.4rem; font-weight: 800; border-bottom: 3px solid var(--secondary); padding-bottom: 12px;">
+           Validación UX: 3 Métodos Lean
+        </h3>
+
+        <!-- Task Success Rate -->
+        <div style="background: white; padding: 24px; border-radius: 12px; margin-bottom: 20px;">
+          <h4 style="color: var(--secondary); margin-bottom: 16px; font-size: 1.1rem; font-weight: 700;">
+            1. Task Success Rate (Tasa de Éxito en Tareas)
+          </h4>
+          
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 16px;">
+            <div>
+              <p style="color: var(--dark); font-weight: 600; margin-bottom: 8px;">¿Qué es?</p>
+              <p style="color: var(--dark); font-size: 0.95rem; line-height: 1.6;">
+                % de usuarios que completan tareas sin ayuda. Métrica <strong>accionable</strong>, no de vanidad.
+              </p>
+            </div>
+            <div>
+              <p style="color: var(--dark); font-weight: 600; margin-bottom: 8px;">¿Por qué usarlo?</p>
+              <p style="color: var(--dark); font-size: 0.95rem; line-height: 1.6;">
+                Valida tu <strong>hipótesis principal:</strong> "¿Pueden usar LAB-NUT sin tutorial?"
+              </p>
+            </div>
+          </div>
+
+          <div style="background: white; padding: 16px; border-radius: 8px; border-left: 4px solid var(--secondary);">
+            <p style="color: var(--dark); font-weight: 600; margin-bottom: 8px;">Principio Lean:</p>
+            <p style="color: var(--dark); font-style: italic; font-size: 0.95rem;">
+              "El único objetivo es aprender qué construir que los clientes quieren" - Eric Ries
+            </p>
+            <p style="color: var(--gray); font-size: 0.9rem; margin-top: 8px;">
+              Task Success Rate te dice si construiste algo que los usuarios PUEDEN usar.
+            </p>
+          </div>
+        </div>
+
+        <!-- 5-Second Test -->
+        <div style="background: white; padding: 24px; border-radius: 12px; margin-bottom: 20px;">
+          <h4 style="color: var(--secondary); margin-bottom: 16px; font-size: 1.1rem; font-weight: 700;">
+            2. 5-Second Test (Test de Primera Impresión)
+          </h4>
+          
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 16px;">
+            <div>
+              <p style="color: var(--dark); font-weight: 600; margin-bottom: 8px;">¿Qué es?</p>
+              <p style="color: var(--dark); font-size: 0.95rem; line-height: 1.6;">
+                Mostrar producto 5 segundos, preguntar qué entendieron. Valida <strong>propuesta de valor</strong>.
+              </p>
+            </div>
+            <div>
+              <p style="color: var(--dark); font-weight: 600; margin-bottom: 8px;">¿Por qué usarlo?</p>
+              <p style="color: var(--dark); font-size: 0.95rem; line-height: 1.6;">
+                Si no entienden en 5 seg para qué sirve, no importa qué tan bien funcione después.
+              </p>
+            </div>
+          </div>
+
+          <div style="background: white; padding: 16px; border-radius: 8px; border-left: 4px solid var(--accent);">
+            <p style="color: var(--dark); font-weight: 600; margin-bottom: 8px;">Aplicación LAB-NUT:</p>
+            <p style="color: var(--dark); font-size: 0.95rem;">
+              Dashboard compite con tablas estáticas. Si evaluador no entiende "esto compara políticas" inmediatamente, cierra y vuelve a Excel.
+            </p>
+          </div>
+        </div>
+
+        <!-- Time on Task -->
+        <div style="background: white; padding: 24px; border-radius: 12px; margin-bottom: 20px;">
+          <h4 style="color: var(--secondary); margin-bottom: 16px; font-size: 1.1rem; font-weight: 700;">
+            3. Time on Task (Tiempo en Tarea)
+          </h4>
+          
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 16px;">
+            <div>
+              <p style="color: var(--dark); font-weight: 600; margin-bottom: 8px;">¿Qué es?</p>
+              <p style="color: var(--dark); font-size: 0.95rem; line-height: 1.6;">
+                Medir cuánto tardan en completar tarea. Métrica de <strong>eficiencia</strong> vs alternativa.
+              </p>
+            </div>
+            <div>
+              <p style="color: var(--dark); font-weight: 600; margin-bottom: 8px;">¿Por qué usarlo?</p>
+              <p style="color: var(--dark); font-size: 0.95rem; line-height: 1.6;">
+                MVP debe demostrar que resuelve el problema <strong>MEJOR</strong> que la alternativa actual.
+              </p>
+            </div>
+          </div>
+
+          <div style="background: white; padding: 16px; border-radius: 8px; border-left: 4px solid var(--secondary);">
+            <p style="color: var(--dark); font-weight: 600; margin-bottom: 8px;">Comparación:</p>
+            <p style="color: var(--dark); font-size: 0.95rem;">
+              LAB-NUT (2 min) vs Buscar en PDFs/Excel (10 min) = <strong>5X más rápido</strong>
+            </p>
+          </div>
+        </div>
+
+        <!-- Métodos Técnicos -->
+        <h3 style="color: var(--primary); margin: 40px 0 24px; font-size: 1.4rem; font-weight: 800; border-bottom: 3px solid var(--accent); padding-bottom: 12px;">
+           Validación Técnica: 3 Chequeos
+        </h3>
+
+        <!-- Google Lighthouse -->
+        <div style="background: white; padding: 24px; border-radius: 12px; margin-bottom: 20px;">
+          <h4 style="color: var(--secondary); margin-bottom: 16px; font-size: 1.1rem; font-weight: 700;">
+            1. Google Lighthouse (Performance Score)
+          </h4>
+          
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 16px;">
+            <div>
+              <p style="color: var(--dark); font-weight: 600; margin-bottom: 8px;">¿Qué es?</p>
+              <p style="color: var(--dark); font-size: 0.95rem; line-height: 1.6;">
+                Score 0-100 de velocidad. Métrica <strong>objetiva</strong> para iterar.
+              </p>
+            </div>
+            <div>
+              <p style="color: var(--dark); font-weight: 600; margin-bottom: 8px;">¿Por qué usarlo?</p>
+              <p style="color: var(--dark); font-size: 0.95rem; line-height: 1.6;">
+                "No puedes mejorar lo que no puedes medir" - Permite iterar con datos.
+              </p>
+            </div>
+          </div>
+
+          <div style="background: white; padding: 16px; border-radius: 8px; border-left: 4px solid var(--accent);">
+            <p style="color: var(--dark); font-weight: 600; margin-bottom: 8px;">Criterio MVP:</p>
+            <p style="color: var(--dark); font-size: 0.95rem;">
+              >70/100 = Suficiente para conexiones 4G en Colombia. Buscar el mínimo viable, no la perfección.
+            </p>
+          </div>
+        </div>
+
+        <!-- Responsive Design -->
+        <div style="background: white; padding: 24px; border-radius: 12px; margin-bottom: 20px;">
+          <h4 style="color: var(--secondary); margin-bottom: 16px; font-size: 1.1rem; font-weight: 700;">
+            2. Responsive Design Testing
+          </h4>
+          
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 16px;">
+            <div>
+              <p style="color: var(--dark); font-weight: 600; margin-bottom: 8px;">¿Qué es?</p>
+              <p style="color: var(--dark); font-size: 0.95rem; line-height: 1.6;">
+                Verificar que funciona en desktop, tablet y móvil sin scroll horizontal.
+              </p>
+            </div>
+            <div>
+              <p style="color: var(--dark); font-weight: 600; margin-bottom: 8px;">¿Por qué usarlo?</p>
+              <p style="color: var(--dark); font-size: 0.95rem; line-height: 1.6;">
+                "Sal del edificio" - Validar en condiciones reales, no solo en tu laptop.
+              </p>
+            </div>
+          </div>
+
+          <div style="background: white; padding: 16px; border-radius: 8px; border-left: 4px solid var(--secondary);">
+            <p style="color: var(--dark); font-weight: 600; margin-bottom: 8px;">Contexto LAB-NUT:</p>
+            <p style="color: var(--dark); font-size: 0.95rem;">
+              Evaluadores pueden usar tablets en defensa. Si se ve roto en iPad, MVP falla.
+            </p>
+          </div>
+        </div>
+
+        <!-- Console Errors -->
+        <div style="background: white; padding: 24px; border-radius: 12px; margin-bottom: 20px;">
+          <h4 style="color: var(--secondary); margin-bottom: 16px; font-size: 1.1rem; font-weight: 700;">
+            3. Console Error Checking
+          </h4>
+          
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 16px;">
+            <div>
+              <p style="color: var(--dark); font-weight: 600; margin-bottom: 8px;">¿Qué es?</p>
+              <p style="color: var(--dark); font-size: 0.95rem; line-height: 1.6;">
+                Buscar errores JavaScript críticos (rojos) que rompan funcionalidad.
+              </p>
+            </div>
+            <div>
+              <p style="color: var(--dark); font-weight: 600; margin-bottom: 8px;">¿Por qué usarlo?</p>
+              <p style="color: var(--dark); font-size: 0.95rem; line-height: 1.6;">
+                MVP debe funcionar LO SUFICIENTE para generar aprendizaje validado.
+              </p>
+            </div>
+          </div>
+
+          <div style="background: white; padding: 16px; border-radius: 8px; border-left: 4px solid #EF4444;">
+            <p style="color: var(--dark); font-weight: 600; margin-bottom: 8px;">Criterio de suficiencia:</p>
+            <p style="color: var(--dark); font-size: 0.95rem;">
+              <2 errores rojos. No puedes debuggear en vivo durante defensa. Necesitas confianza de que funciona.
+            </p>
+          </div>
+        </div>
+
+        <!-- Método Bibliográfico -->
+        <h3 style="color: var(--primary); margin: 40px 0 24px; font-size: 1.4rem; font-weight: 800; border-bottom: 3px solid #10B981; padding-bottom: 12px;">
+           Validación Bibliográfica: PRISMA 2020
+        </h3>
+
+        <div style="background: white; padding: 24px; border-radius: 12px; margin-bottom: 20px;">
+          <h4 style="color: var(--secondary); margin-bottom: 16px; font-size: 1.1rem; font-weight: 700;">
+            Búsqueda Sistemática con Protocolo de 3 Pasos
+          </h4>
+          
+          <div style="margin-bottom: 20px;">
+            <p style="color: var(--dark); font-weight: 600; margin-bottom: 12px;">Conexión con Lean:</p>
+            <div style="background: white; padding: 16px; border-radius: 8px; margin-bottom: 12px;">
+              <p style="color: var(--dark); font-weight: 600; font-size: 0.95rem;">MVP Bibliográfico:</p>
+              <p style="color: var(--dark); font-size: 0.95rem;">
+                Mínimo 1 fuente/país = MVP de evidencia. Suficiente para validar que existen políticas.
+              </p>
+            </div>
+            <div style="background: white; padding: 16px; border-radius: 8px; margin-bottom: 12px;">
+              <p style="color: var(--dark); font-weight: 600; font-size: 0.95rem;">Protocolo 3 Pasos = Build-Measure-Learn:</p>
+              <p style="color: var(--dark); font-size: 0.95rem;">
+                PASO 1: Búsqueda académica (build) → PASO 2: Literatura gris (measure/pivot) → PASO 3: Declaración (learn)
+              </p>
+            </div>
+            <div style="background: white; padding: 16px; border-radius: 8px;">
+              <p style="color: var(--dark); font-weight: 600; font-size: 0.95rem;">Documentación PRISMA = Contabilidad de la Innovación:</p>
+              <p style="color: var(--dark); font-size: 0.95rem;">
+                Registrar proceso de aprendizaje: Qué buscaste, qué encontraste, qué incluiste.
+              </p>
+            </div>
+          </div>
+
+          <div style="background: #E0F2FE; padding: 20px; border-radius: 8px; border-left: 4px solid var(--secondary);">
+            <p style="color: var(--dark); font-weight: 600; margin-bottom: 8px;">Por qué PRISMA 2020:</p>
+            <p style="color: var(--dark); font-size: 0.95rem; line-height: 1.6;">
+              Aunque PRISMA no es Lean, se alinea con principios de <strong>rigor metodológico</strong> y <strong>trazabilidad del proceso</strong>. Documenta exactamente cómo validaste tu base de evidencia.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tabla resumen -->
+        <div style="background: #E0F2FE; padding: 30px; border-radius: 12px; margin-top: 40px;">
+          <h3 style="color: var(--primary); margin-bottom: 20px; font-size: 1.2rem; font-weight: 800;">
+             Resumen: Alineación con Lean Startup
+          </h3>
+          <div style="background: white; padding: 20px; border-radius: 8px;">
+            <table style="width: 100%; border-collapse: collapse;">
+              <thead>
+                <tr style="background: var(--secondary); color: white;">
+                  <th style="padding: 12px; text-align: left; border: 1px solid #ddd;">Método</th>
+                  <th style="padding: 12px; text-align: left; border: 1px solid #ddd;">Principio Lean que Valida</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding: 10px; border: 1px solid #ddd; font-weight: 600;">Task Success Rate</td>
+                  <td style="padding: 10px; border: 1px solid #ddd;">Hipótesis Leap of Faith: ¿La gente PUEDE usarlo?</td>
+                </tr>
+                <tr style="background: white;">
+                  <td style="padding: 10px; border: 1px solid #ddd; font-weight: 600;">5-Second Test</td>
+                  <td style="padding: 10px; border: 1px solid #ddd;">Propuesta de Valor: ¿Entienden para qué sirve?</td>
+                </tr>
+                <tr>
+                  <td style="padding: 10px; border: 1px solid #ddd; font-weight: 600;">Time on Task</td>
+                  <td style="padding: 10px; border: 1px solid #ddd;">Mejor que Alternativa: ¿Es más rápido que tablas?</td>
+                </tr>
+                <tr style="background: white;">
+                  <td style="padding: 10px; border: 1px solid #ddd; font-weight: 600;">Google Lighthouse</td>
+                  <td style="padding: 10px; border: 1px solid #ddd;">Métricas Accionables: Score objetivo para mejorar</td>
+                </tr>
+                <tr>
+                  <td style="padding: 10px; border: 1px solid #ddd; font-weight: 600;">Responsive Design</td>
+                  <td style="padding: 10px; border: 1px solid #ddd;">Validación en Mundo Real: ¿Funciona en todos?</td>
+                </tr>
+                <tr style="background: white;">
+                  <td style="padding: 10px; border: 1px solid #ddd; font-weight: 600;">Console Errors</td>
+                  <td style="padding: 10px; border: 1px solid #ddd;">Producto Funcional: ¿Puede generar aprendizaje?</td>
+                </tr>
+                <tr>
+                  <td style="padding: 10px; border: 1px solid #ddd; font-weight: 600;">PRISMA 2020</td>
+                  <td style="padding: 10px; border: 1px solid #ddd;">Rigor del Proceso: ¿Documentaste cómo aprendiste?</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Referencia -->
+        <div style="background: white; padding: 24px; border-radius: 12px; margin-top: 30px; border-left: 4px solid var(--primary);">
+          <p style="color: var(--dark); font-weight: 700; margin-bottom: 12px; font-size: 1.05rem;">
+             Referencia Principal:
+          </p>
+          <p style="color: var(--dark); font-size: 0.95rem; font-style: italic;">
+            Ries, E. (2011). <strong>The Lean Startup: How Today's Entrepreneurs Use Continuous Innovation to Create Radically Successful Businesses.</strong> Crown Business.
+          </p>
+          <p style="color: var(--gray); font-size: 0.9rem; margin-top: 12px;">
+            Capítulos 4 (Test), 7 (Measure), 8 (Pivot or Persevere)
+          </p>
+        </div>
+      </div>
+    </div>
+    <!-- Footer -->
+    <div class="footer">
+      <p>Matriz MVP LAB-NUT | Universidad CES | Método Lean Startup aplicado</p>
+      <p style="margin-top: 8px;">Maestría en Ciencia de Alimentos | 2026</p>
+    </div>
+  </div>
+
+  <script>
+    function showSection(index) {
+      console.log('showSection called with index:', index);
+      
+      // Hide all sections
+      const sections = document.querySelectorAll('.section');
+      console.log('Found sections:', sections.length);
+      sections.forEach(section => section.classList.remove('active'));
+
+      // Remove active from all pills
+      const pills = document.querySelectorAll('.nav-pill');
+      console.log('Found pills:', pills.length);
+      pills.forEach(pill => pill.classList.remove('active'));
+
+      // Show selected section
+      const targetSection = document.getElementById(`section-${index}`);
+      console.log('Target section:', targetSection);
+      
+      if (targetSection) {
+        targetSection.classList.add('active');
+        pills[index].classList.add('active');
+        console.log('Section activated:', index);
+      } else {
+        console.error('Section not found:', `section-${index}`);
+      }
+
+      // Scroll to top smoothly
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', function(event) {
+      const activePill = document.querySelector('.nav-pill.active');
+      const pillIndex = Array.from(document.querySelectorAll('.nav-pill')).indexOf(activePill);
+
+      if (event.key === 'ArrowRight' && pillIndex < 7) {
+        showSection(pillIndex + 1);
+      } else if (event.key === 'ArrowLeft' && pillIndex > 0) {
+        showSection(pillIndex - 1);
+      }
+    });
+  </script>
+</body>
+</html>
